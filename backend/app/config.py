@@ -11,4 +11,7 @@ ALLOWED_ORIGINS: list[str] = [
 
 RATE_LIMIT_PER_MINUTE: int = int(os.getenv("RATE_LIMIT_PER_MINUTE", "10"))
 
-MODEL_NAME: str = os.getenv("MODEL_NAME", "claude-sonnet-4-20250514")
+MAX_MESSAGE_LENGTH: int = int(os.getenv("MAX_MESSAGE_LENGTH", "2000"))
+
+# Empty means "use the Claude Agent SDK default model".
+MODEL_NAME: str | None = os.getenv("MODEL_NAME") or None

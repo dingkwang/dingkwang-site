@@ -12,7 +12,6 @@
 ```bash
 cd backend
 fly launch --no-deploy --name dingkwang-backend
-fly scale vm shared-cpu-1x --memory 256
 fly secrets set ANTHROPIC_API_KEY=你的Anthropic_API_Key
 fly deploy
 cd ..
@@ -23,7 +22,6 @@ cd ..
 ```bash
 cd frontend
 fly launch --no-deploy --name dingkwang-site
-fly scale vm shared-cpu-1x --memory 256
 fly deploy
 cd ..
 ```
@@ -31,6 +29,8 @@ cd ..
 > 若 app 名已被占用，可改用 `dingkwang-backend-xxx` 等，并同步修改 `frontend/fly.toml` 中的 `NEXT_PUBLIC_API_URL` build arg。
 
 ## 后续更新部署
+
+修改 `content/profile.json` 后先运行 `python3 scripts/sync_content.py`。
 
 ```bash
 # 后端
@@ -54,7 +54,7 @@ fly logs -a dingkwang-site
 
 ## 配置说明
 
-- **shared-cpu-1x + 256MB**：最低配置
+- **shared-cpu-1x + 1GB**：由各自 `fly.toml` 的 `[[vm]]` 决定。后端会启动 Claude Code CLI 子进程，256MB 不够用
 - **min_machines_running = 0**：空闲自动停机
 - **auto_stop_machines = "stop" + auto_start_machines = true**：有请求时自动启动
 - 应用监听 `0.0.0.0:8080`，Fly 负责 80/443 转发

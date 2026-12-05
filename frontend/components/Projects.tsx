@@ -1,129 +1,98 @@
-"use client";
+import { ExternalLink, Github, Globe } from "lucide-react";
+import { profile, type Project } from "@/lib/profile";
 
-import { ExternalLink, Github } from "lucide-react";
+function ProjectCard({ project }: { project: Project }) {
+  const primary = project.url ?? project.repo;
+  return (
+    <div className="card-hover group bg-dark-900 border border-dark-800 rounded-2xl p-6 flex flex-col">
+      <div className="flex items-center justify-between mb-4">
+        <div className="p-2 rounded-lg bg-dark-800">
+          {project.url ? (
+            <Globe className="w-5 h-5 text-dark-400" />
+          ) : (
+            <Github className="w-5 h-5 text-dark-400" />
+          )}
+        </div>
+        <div className="flex items-center gap-1">
+          {project.repo && (
+            <a
+              href={project.repo}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-2 rounded-lg hover:bg-dark-800 transition-colors"
+              aria-label={`${project.name} source code`}
+            >
+              <Github className="w-4 h-4 text-dark-500 group-hover:text-accent transition-colors" />
+            </a>
+          )}
+          {project.url && (
+            <a
+              href={project.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-2 rounded-lg hover:bg-dark-800 transition-colors"
+              aria-label={`Open ${project.name}`}
+            >
+              <ExternalLink className="w-4 h-4 text-dark-500 group-hover:text-accent transition-colors" />
+            </a>
+          )}
+        </div>
+      </div>
 
-interface Project {
-  title: string;
-  description: string;
-  repoUrl: string;
-  tags: string[];
+      <h3 className="text-lg font-semibold text-dark-100 mb-2 group-hover:text-accent transition-colors">
+        <a href={primary} target="_blank" rel="noopener noreferrer">
+          {project.name}
+        </a>
+      </h3>
+
+      {project.highlight && (
+        <p className="mb-2">
+          <span className="inline-block px-2.5 py-1 text-xs font-semibold rounded-full bg-accent/15 text-accent border border-accent/30">
+            {project.highlight}
+          </span>
+        </p>
+      )}
+
+      <p className="text-dark-400 text-sm leading-relaxed mb-4 flex-1">
+        {project.description}
+      </p>
+
+      <div className="flex flex-wrap gap-2">
+        {project.tags.map((tag) => (
+          <span
+            key={tag}
+            className="px-2.5 py-1 text-xs font-medium rounded-full bg-dark-800 text-dark-300 border border-dark-700"
+          >
+            {tag}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
 }
-
-const projects: Project[] = [
-  {
-    title: "claude-pr-review-team",
-    description:
-      "AI-powered PR reviewer using Claude. Automates code review with intelligent analysis, providing actionable feedback on pull requests.",
-    repoUrl: "https://github.com/dingkwang/claude-pr-review-team",
-    tags: ["Claude API", "GitHub Actions", "Code Review"],
-  },
-  {
-    title: "podcastcut-skills",
-    description:
-      "Claude Code Skills for podcast and video editing. Streamlines media production workflows with AI-assisted cutting and editing.",
-    repoUrl: "https://github.com/dingkwang/podcastcut-skills",
-    tags: ["Claude Code", "Media Editing", "Skills"],
-  },
-  {
-    title: "deepagents-quickstarts",
-    description:
-      "Quick-start templates for building deep agents. Provides boilerplate and patterns for developing sophisticated AI agent systems.",
-    repoUrl: "https://github.com/dingkwang/deepagents-quickstarts",
-    tags: ["AI Agents", "Templates", "Python"],
-  },
-  {
-    title: "tpu_training",
-    description:
-      "TPU training infrastructure and utilities. Tools and configurations for distributed training on Google Cloud TPUs.",
-    repoUrl: "https://github.com/dingkwang/tpu_training",
-    tags: ["TPU", "Google Cloud", "Distributed Training"],
-  },
-  {
-    title: "FMCW-DopplerPointTransformerNet",
-    description:
-      "FMCW LIDAR perception model using Doppler point cloud data with transformer architecture for autonomous driving applications.",
-    repoUrl: "https://github.com/dingkwang/FMCW-DopplerPointTransformerNet",
-    tags: ["LIDAR", "Transformers", "Perception"],
-  },
-  {
-    title: "dinov2-with-rope",
-    description:
-      "DINOv2 vision transformer enhanced with Rotary Position Embeddings (RoPE) for improved spatial understanding in vision tasks.",
-    repoUrl: "https://github.com/dingkwang/dinov2-with-rope",
-    tags: ["Vision Transformer", "DINOv2", "RoPE"],
-  },
-  {
-    title: "podcast-transcriber-mcp",
-    description:
-      "MCP tool demo with OpenAI Agent SDK. Demonstrates Model Context Protocol integration for podcast transcription workflows.",
-    repoUrl: "https://github.com/dingkwang/podcast-transcriber-mcp",
-    tags: ["MCP", "OpenAI", "Transcription"],
-  },
-];
 
 export default function Projects() {
   return (
     <section id="projects" className="py-24 px-4">
       <div className="max-w-6xl mx-auto">
-        {/* Section header */}
         <div className="text-center mb-16">
           <h2 className="text-3xl sm:text-4xl font-bold mb-4">
             <span className="gradient-text">Featured Projects</span>
           </h2>
           <p className="text-dark-400 text-lg max-w-2xl mx-auto">
-            Open-source tools and research at the intersection of AI, LLMs, and
-            autonomous systems.
+            Agent benchmarks, evaluation courses, and open-source tools.
           </p>
         </div>
 
-        {/* Project grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {projects.map((project) => (
-            <div
-              key={project.title}
-              className="card-hover group bg-dark-900 border border-dark-800 rounded-2xl p-6 flex flex-col"
-            >
-              {/* Project icon */}
-              <div className="flex items-center justify-between mb-4">
-                <div className="p-2 rounded-lg bg-dark-800">
-                  <Github className="w-5 h-5 text-dark-400" />
-                </div>
-                <a
-                  href={project.repoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-2 rounded-lg hover:bg-dark-800 transition-colors"
-                  aria-label={`View ${project.title} on GitHub`}
-                >
-                  <ExternalLink className="w-4 h-4 text-dark-500 group-hover:text-accent transition-colors" />
-                </a>
-              </div>
-
-              {/* Title */}
-              <h3 className="text-lg font-semibold text-dark-100 mb-2 group-hover:text-accent transition-colors">
-                <a
-                  href={project.repoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {project.title}
-                </a>
+        <div className="space-y-14">
+          {profile.projectGroups.map((group) => (
+            <div key={group.name}>
+              <h3 className="text-xl font-semibold text-dark-200 mb-6">
+                {group.name}
               </h3>
-
-              {/* Description */}
-              <p className="text-dark-400 text-sm leading-relaxed mb-4 flex-1">
-                {project.description}
-              </p>
-
-              {/* Tags */}
-              <div className="flex flex-wrap gap-2">
-                {project.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="px-2.5 py-1 text-xs font-medium rounded-full bg-dark-800 text-dark-300 border border-dark-700"
-                  >
-                    {tag}
-                  </span>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {group.projects.map((project) => (
+                  <ProjectCard key={project.name} project={project} />
                 ))}
               </div>
             </div>

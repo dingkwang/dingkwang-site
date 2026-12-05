@@ -2,7 +2,6 @@
 
 import time
 from collections import defaultdict
-from typing import NamedTuple
 
 from fastapi import HTTPException, Request
 
@@ -10,10 +9,6 @@ from app.config import RATE_LIMIT_PER_MINUTE
 
 _WINDOW_SECONDS = 60
 _CLEANUP_INTERVAL = 300  # clean up stale entries every 5 minutes
-
-
-class _RateRecord(NamedTuple):
-    timestamps: list[float]
 
 
 _store: dict[str, list[float]] = defaultdict(list)
@@ -39,10 +34,14 @@ def _cleanup() -> None:
 
 
 def _get_client_ip(request: Request) -> str:
-    """Extract client IP from the request, respecting X-Forwarded-For."""
-    forwarded = request.headers.get("x-forwarded-for")
-    if forwarded:
-        return forwarded.split(",")[0].strip()
+    """Identify the client for rate limiting.
+
+    Fly's edge sets Fly-Client-IP and overwrites any client-supplied value, so it
+    cannot be spoofed the way the first X-Forwarded-For entry can.
+    """
+    fly_ip = request.headers.get("fly-client-ip")
+    if fly_ip:
+        return fly_ip.strip()
     return request.client.host if request.client else "unknown"
 
 

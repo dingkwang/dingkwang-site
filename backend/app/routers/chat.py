@@ -4,7 +4,7 @@ from typing import AsyncGenerator
 
 from fastapi import APIRouter, Depends
 from fastapi.responses import StreamingResponse
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from claude_agent_sdk import (
     ClaudeSDKClient,
@@ -15,24 +15,30 @@ from claude_agent_sdk import (
 )
 from app.agent.system_prompt import get_system_prompt
 from app.agent.tools import info_tools_server
+from app.config import MAX_MESSAGE_LENGTH, MODEL_NAME
 from app.middleware.rate_limit import rate_limit_dependency
 
 logger = logging.getLogger(__name__)
 
 router = APIRouter()
 
+GENERIC_ERROR = "Sorry, something went wrong while generating a response. Please try again."
+
 
 class ChatRequest(BaseModel):
-    message: str
-    session_id: str
+    message: str = Field(min_length=1, max_length=MAX_MESSAGE_LENGTH)
+    session_id: str | None = Field(default=None, max_length=100)
+
+
+def _sse(payload: dict) -> bytes:
+    return f"data: {json.dumps(payload)}\n\n".encode()
 
 
 async def _stream_agent(message: str) -> AsyncGenerator[bytes, None]:
     """Stream SSE events from the Claude Agent SDK.
 
-    Uses explicit connect()/disconnect() lifecycle (not async-with)
-    following the pattern from ai-oncall-bots. This avoids event-loop
-    conflicts when running inside uvicorn.
+    Uses explicit connect()/disconnect() rather than async-with to avoid
+    event-loop conflicts when running inside uvicorn.
     """
     options = ClaudeAgentOptions(
         system_prompt=get_system_prompt(),
@@ -44,6 +50,7 @@ async def _stream_agent(message: str) -> AsyncGenerator[bytes, None]:
             "mcp__info__get_resume",
         ],
         permission_mode="bypassPermissions",
+        model=MODEL_NAME,
     )
 
     client = ClaudeSDKClient(options=options)
@@ -54,22 +61,24 @@ async def _stream_agent(message: str) -> AsyncGenerator[bytes, None]:
 
         async for msg in client.receive_response():
             if isinstance(msg, AssistantMessage):
+                # The CLI reports failures (auth, rate limits, API errors) as an
+                # assistant message whose text is the raw error; don't show it.
+                if getattr(msg, "error", None):
+                    logger.error("Agent error message: %s", msg.error)
+                    yield _sse({"type": "error", "content": GENERIC_ERROR})
+                    break
                 for block in msg.content:
                     if isinstance(block, TextBlock):
-                        data = json.dumps({"type": "text", "content": block.text})
-                        yield f"data: {data}\n\n".encode()
+                        yield _sse({"type": "text", "content": block.text})
             elif isinstance(msg, ResultMessage):
                 if msg.is_error:
-                    data = json.dumps(
-                        {"type": "error", "content": msg.result or "Unknown error"}
-                    )
-                    yield f"data: {data}\n\n".encode()
+                    logger.error("Agent returned an error: %s", msg.result)
+                    yield _sse({"type": "error", "content": GENERIC_ERROR})
                 break
 
-    except Exception as e:
+    except Exception:
         logger.exception("Error in agent")
-        data = json.dumps({"type": "error", "content": str(e)})
-        yield f"data: {data}\n\n".encode()
+        yield _sse({"type": "error", "content": GENERIC_ERROR})
 
     finally:
         try:
@@ -77,8 +86,7 @@ async def _stream_agent(message: str) -> AsyncGenerator[bytes, None]:
         except Exception:
             pass
 
-    done = json.dumps({"type": "done"})
-    yield f"data: {done}\n\n".encode()
+    yield _sse({"type": "done"})
 
 
 @router.post("/api/chat")
