@@ -1,0 +1,103 @@
+{
+  "name": "Dingkang Wang",
+  "title": "AI Agent Builder | Autonomous Driving Engineer",
+  "summary": "Software Engineer at Tesla, building AI agents and infrastructure for automated test generation within vehicle software CI/CD pipelines. Working at the intersection of LLMs, autonomous driving, and data-driven systems.",
+  "highlights": ["Tesla", "LLMs", "autonomous driving", "data-driven systems"],
+  "previously": "Previously at Aeva (Perception Validation) and FOCUS Lab @ University of Florida. Currently exploring reinforcement learning and AI agent frameworks.",
+  "links": [
+    { "label": "Email", "href": "mailto:wangdk93@gmail.com" },
+    { "label": "LinkedIn", "href": "https://www.linkedin.com/in/dingkang-wang-661219a0/" },
+    { "label": "Medium", "href": "https://medium.com/@wangdk93" },
+    { "label": "GitHub", "href": "https://github.com/dingkwang" }
+  ],
+  "projectGroups": [
+    {
+      "name": "AI Agents & Evals",
+      "projects": [
+        {
+          "name": "cua-skill-bench",
+          "repo": "https://github.com/dingkwang/cua-skill-bench",
+          "highlight": "−58% computer-use cost",
+          "description": "Ablation benchmark for a computer-use efficiency skill on OS-Omni. Batched GUI actions plus four prompt rules cut input tokens by 58% and LLM calls by 57% with no drop in pass rate.",
+          "tags": ["Computer Use", "OS-Omni", "OpenCode", "MCP"]
+        },
+        {
+          "name": "opencode-agent-sdk-python",
+          "repo": "https://github.com/dingkwang/opencode-agent-sdk-python",
+          "description": "Python SDK for building agents on OpenCode. A drop-in replacement for claude_agent_sdk that works with any LLM provider.",
+          "tags": ["Agent SDK", "OpenCode", "Python"]
+        },
+        {
+          "name": "MentalHealthBench",
+          "url": "https://mental-health-bench.vercel.app",
+          "description": "Model leaderboard that merges OpenAI's public mental-health evaluations with independent evaluations, with scores overall and by acuity group.",
+          "tags": ["Evals", "Leaderboard", "Safety"]
+        },
+        {
+          "name": "claude-pr-review-team",
+          "repo": "https://github.com/dingkwang/claude-pr-review-team",
+          "url": "https://github.com/apps/claude-pr-review-team",
+          "description": "GitHub App for AI pull request reviews with Claude: inline comments, summary reviews, and multiple reviewer personas triggered by file paths or labels.",
+          "tags": ["Claude", "GitHub App", "Code Review"]
+        }
+      ]
+    },
+    {
+      "name": "Courses",
+      "projects": [
+        {
+          "name": "Agent Evaluation & Benchmark Engineering",
+          "repo": "https://github.com/dingkwang/agent-eval-course",
+          "url": "https://agent-eval-course.vercel.app",
+          "description": "12-week course on agent evaluation: leaderboards, statistics, agent environments, and RL infrastructure.",
+          "tags": ["Evals", "Benchmarks", "RL"]
+        },
+        {
+          "name": "LLM RL Post-Training Course",
+          "repo": "https://github.com/dingkwang/llm-rl-course",
+          "url": "https://site-three-rouge-67.vercel.app",
+          "description": "From MDPs to PPO, GRPO, and the verl/slime frameworks, with lecture notes, worked exercises, and interview prep (in Chinese).",
+          "tags": ["PPO", "GRPO", "verl"]
+        }
+      ]
+    },
+    {
+      "name": "Tools & Apps",
+      "projects": [
+        {
+          "name": "podcastcut-skills",
+          "repo": "https://github.com/dingkwang/podcastcut-skills",
+          "description": "Claude Code skills for podcast and video editing: transcription, filler-word detection, rough and fine cuts, and final polish.",
+          "tags": ["Claude Code", "Skills", "Audio"]
+        },
+        {
+          "name": "voice-agent",
+          "repo": "https://github.com/dingkwang/voice-agent",
+          "url": "https://voiceagent-amber.vercel.app",
+          "description": "Minimal ChatGPT-Voice-style web client: browser mic over WebRTC to the OpenAI Realtime API, with streamed audio and transcripts.",
+          "tags": ["Realtime API", "WebRTC", "Next.js"]
+        },
+        {
+          "name": "movie-finder",
+          "repo": "https://github.com/dingkwang/movie-finder",
+          "url": "https://movie-finder-drab-nu.vercel.app",
+          "description": "Next.js app for finding nearby Chinese-language movie showtimes.",
+          "tags": ["Next.js", "Vercel"]
+        },
+        {
+          "name": "autoresearch-jax-tpu",
+          "repo": "https://github.com/dingkwang/autoresearch-jax-tpu",
+          "description": "JAX/Flax port of karpathy/autoresearch that trains on Colab TPUs.",
+          "tags": ["JAX", "TPU", "LLM Training"]
+        }
+      ]
+    }
+  ],
+  "techStack": [
+    { "name": "AI / ML", "items": ["Python", "PyTorch", "JAX", "HuggingFace", "Claude API", "OpenAI API"] },
+    { "name": "Agents & Evals", "items": ["Claude Agent SDK", "OpenCode", "MCP", "LangChain", "Benchmarking"] },
+    { "name": "Infrastructure", "items": ["Docker", "CUDA", "Google Cloud TPU", "GitHub Actions", "Vercel", "Fly.io"] },
+    { "name": "Autonomous Driving", "items": ["ROS", "OpenCV", "C++", "LiDAR / Radar"] },
+    { "name": "Web", "items": ["TypeScript", "Next.js", "React", "FastAPI"] }
+  ]
+}

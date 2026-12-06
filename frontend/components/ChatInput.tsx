@@ -2,19 +2,21 @@
 
 import { useState, useRef, useEffect } from "react";
 import { Send } from "lucide-react";
+import { MAX_MESSAGE_LENGTH } from "@/lib/useChat";
 
 interface ChatInputProps {
   onSend: (message: string) => void;
   disabled?: boolean;
+  autoFocus?: boolean;
 }
 
-export default function ChatInput({ onSend, disabled }: ChatInputProps) {
+export default function ChatInput({ onSend, disabled, autoFocus = true }: ChatInputProps) {
   const [input, setInput] = useState("");
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
-    textareaRef.current?.focus();
-  }, []);
+    if (autoFocus) textareaRef.current?.focus();
+  }, [autoFocus]);
 
   const handleSubmit = () => {
     const trimmed = input.trim();
@@ -51,6 +53,8 @@ export default function ChatInput({ onSend, disabled }: ChatInputProps) {
         onChange={handleInput}
         onKeyDown={handleKeyDown}
         placeholder="Ask me anything..."
+        aria-label="Message"
+        maxLength={MAX_MESSAGE_LENGTH}
         disabled={disabled}
         rows={1}
         className="flex-1 resize-none rounded-xl bg-dark-800 border border-dark-700 px-3.5 py-2.5 text-sm text-dark-100 placeholder-dark-500 focus:outline-none focus:border-accent/50 focus:ring-1 focus:ring-accent/25 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"

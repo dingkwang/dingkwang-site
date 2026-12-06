@@ -4,12 +4,15 @@
 
 set -e
 
+# VM size comes from each app's fly.toml ([[vm]], 1 GB). The backend needs it:
+# the Claude Agent SDK runs the Claude Code CLI as a subprocess.
+python3 scripts/sync_content.py --check
+
 BACKEND_APP="dingkwang-backend"
 FRONTEND_APP="dingkwang-site"
 
 echo "=== 1. 部署后端 (FastAPI) ==="
 cd backend
-fly scale vm shared-cpu-1x --memory 256 -a "$BACKEND_APP" 2>/dev/null || true
 fly deploy -a "$BACKEND_APP"
 cd ..
 
@@ -21,7 +24,6 @@ echo ""
 
 echo "=== 3. 部署前端 (Next.js) ==="
 cd frontend
-fly scale vm shared-cpu-1x --memory 256 -a "$FRONTEND_APP" 2>/dev/null || true
 fly deploy -a "$FRONTEND_APP"
 cd ..
 

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
+import { OPEN_CHAT_EVENT } from "@/lib/useChat";
 
 const navLinks = [
   { label: "Home", href: "#home" },
@@ -18,6 +19,11 @@ export default function Navbar() {
     href: string
   ) => {
     e.preventDefault();
+    setIsOpen(false);
+    if (href === "#chat") {
+      window.dispatchEvent(new Event(OPEN_CHAT_EVENT));
+      return;
+    }
     const target = document.querySelector(href);
     if (target) {
       target.scrollIntoView({ behavior: "smooth" });
