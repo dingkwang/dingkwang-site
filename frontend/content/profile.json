@@ -1,9 +1,9 @@
 {
   "name": "Dingkang Wang",
-  "title": "AI Agent Builder | Autonomous Driving Engineer",
-  "summary": "Software Engineer at Tesla, building AI agents and infrastructure for automated test generation within vehicle software CI/CD pipelines. Working at the intersection of LLMs, autonomous driving, and data-driven systems.",
-  "highlights": ["Tesla", "LLMs", "autonomous driving", "data-driven systems"],
-  "previously": "Previously at Aeva (Perception Validation) and FOCUS Lab @ University of Florida. Currently exploring reinforcement learning and AI agent frameworks.",
+  "title": "AI Agent Builder | Autopilot Engineer",
+  "summary": "Senior Software Engineer on Tesla Autopilot. Built the first-line on-call agent for 1,000+ engineers, and builds CI/CD infrastructure, release-validation agents, and evaluation sandboxes for reasoning agents.",
+  "highlights": ["Tesla Autopilot", "on-call agent", "1,000+ engineers", "reasoning agents"],
+  "previously": "Previously trained and deployed FMCW LiDAR perception models at Aeva. PhD in Electrical and Computer Engineering from the University of Florida.",
   "links": [
     { "label": "Email", "href": "mailto:wangdk93@gmail.com" },
     { "label": "LinkedIn", "href": "https://www.linkedin.com/in/dingkang-wang-661219a0/" },
